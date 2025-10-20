@@ -1,0 +1,53 @@
+{
+  "name": "react-native-manitrust-sdk-bridge",
+  "version": "1.0.0",
+  "description": "React Native bridge for ManiTrust Swift SDK - A comprehensive contact management and push notification SDK for iOS",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react-native",
+    "swift",
+    "bridge",
+    "sdk",
+    "contacts",
+    "push-notifications",
+    "ios",
+    "manitrust"
+  ],
+  "author": {
+    "name": "Kovács Lili Zsuzsanna",
+    "email": "info@manitrust.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dkovacs096/manitrust-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dkovacs096/manitrust-react-native/issues"
+  },
+  "homepage": "https://github.com/dkovacs096/manitrust-react-native#readme",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-native": ">=0.60.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-native": "^0.72.0",
+    "typescript": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "ios/",
+    "ManiTrustReactNative.podspec",
+    "README.md"
+  ]
+}
+  

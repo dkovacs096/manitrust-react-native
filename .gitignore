@@ -1,0 +1,22 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+Pods/
+
+# SwiftPM
+.swiftpm/
+.build/
+
+# Others
+example/ios/Pods/
+example/android/.gradle/
+
