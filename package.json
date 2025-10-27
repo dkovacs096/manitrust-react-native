@@ -1,6 +1,6 @@
 {
   "name": "react-native-manitrust-sdk-bridge",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "React Native bridge for ManiTrust SDK - A comprehensive contact management and push notification SDK for iOS and Android",
   "main": "index.js",
   "types": "index.d.ts",
