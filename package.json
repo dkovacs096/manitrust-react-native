@@ -1,7 +1,7 @@
 {
   "name": "react-native-manitrust-sdk-bridge",
   "version": "1.0.0",
-  "description": "React Native bridge for ManiTrust Swift SDK - A comprehensive contact management and push notification SDK for iOS",
+  "description": "React Native bridge for ManiTrust SDK - A comprehensive contact management and push notification SDK for iOS and Android",
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
@@ -10,11 +10,13 @@
   "keywords": [
     "react-native",
     "swift",
+    "kotlin",
     "bridge",
     "sdk",
     "contacts",
     "push-notifications",
     "ios",
+    "android",
     "manitrust"
   ],
   "author": {
@@ -46,6 +48,7 @@
     "index.js",
     "index.d.ts",
     "ios/",
+    "android/",
     "ManiTrustReactNative.podspec",
     "README.md"
   ]

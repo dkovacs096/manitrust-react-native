@@ -127,8 +127,8 @@ const ManiTrust = {
    * @throws {ManiTrustError} - Throws error if configuration is invalid
    */
   configureSDK: (config) => {
-    if (Platform.OS !== 'ios') {
-      console.warn('ManiTrust SDK is only available on iOS');
+    if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
+      console.warn('ManiTrust SDK is only available on iOS and Android');
       return;
     }
     
@@ -151,8 +151,8 @@ const ManiTrust = {
    * @throws {ManiTrustError} - Throws error if registration fails
    */
   registeredDevice: async (token, phone) => {
-    if (Platform.OS !== 'ios') {
-      throw new ManiTrustError('ManiTrust SDK is only available on iOS', 'PLATFORM_NOT_SUPPORTED');
+    if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
+      throw new ManiTrustError('ManiTrust SDK is only available on iOS and Android', 'PLATFORM_NOT_SUPPORTED');
     }
     
     if (!token || typeof token !== 'string' || !token.trim()) {
@@ -182,8 +182,8 @@ const ManiTrust = {
    * @throws {ManiTrustError} - Throws error if removal fails
    */
   removeDevice: async (token, phone) => {
-    if (Platform.OS !== 'ios') {
-      throw new ManiTrustError('ManiTrust SDK is only available on iOS', 'PLATFORM_NOT_SUPPORTED');
+    if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
+      throw new ManiTrustError('ManiTrust SDK is only available on iOS and Android', 'PLATFORM_NOT_SUPPORTED');
     }
     
     if (!token || typeof token !== 'string' || !token.trim()) {
@@ -211,8 +211,8 @@ const ManiTrust = {
    * @throws {ManiTrustError} - Throws error if contact data is invalid
    */
   setupContact: (data) => {
-    if (Platform.OS !== 'ios') {
-      console.warn('ManiTrust SDK is only available on iOS');
+    if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
+      console.warn('ManiTrust SDK is only available on iOS and Android');
       return;
     }
     

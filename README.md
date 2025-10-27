@@ -1,10 +1,10 @@
 # React Native ManiTrust SDK Bridge
 
-A React Native bridge for the ManiTrust iOS SDK, enabling contact management and push notification features in React Native iOS applications.
+A React Native bridge for the ManiTrust SDK, enabling contact management and push notification features in React Native applications for both iOS and Android.
 
 ## Features
 
-- 📱 **iOS Native Integration**: Seamless integration with the ManiTrust Swift SDK
+- 📱 **Cross-Platform**: Native integration with ManiTrust Swift SDK for iOS and Kotlin SDK for Android
 - 🔔 **Push Notifications**: Register and manage devices for push notifications
 - 👥 **Contact Management**: Add and remove contacts from the device's contact list
 - 🛡️ **Type Safety**: Full TypeScript support with comprehensive type definitions
@@ -16,8 +16,8 @@ A React Native bridge for the ManiTrust iOS SDK, enabling contact management and
 ### Prerequisites
 
 - React Native 0.60.0 or higher
-- iOS 14.0 or higher
-- Xcode 12.0 or higher
+- iOS: iOS 14.0 or higher, Xcode 12.0 or higher
+- Android: Android SDK 21+ (API Level 21+)
 - Node.js 14.0 or higher
 
 ### Install the Package
@@ -87,6 +87,59 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
     UserDefaults.standard.set(token, forKey: "deviceToken")
 }
 ```
+
+### Android Setup
+
+#### 1. Configure settings.gradle
+
+Add the module to your `android/settings.gradle`:
+
+```gradle
+include ':react-native-manitrust-sdk-bridge'
+project(':react-native-manitrust-sdk-bridge').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-manitrust-sdk-bridge/android')
+```
+
+#### 2. Add Dependency
+
+In your `android/app/build.gradle`:
+
+```gradle
+dependencies {
+    // ... other dependencies
+    implementation project(':react-native-manitrust-sdk-bridge')
+}
+```
+
+#### 3. Register Package
+
+In `android/app/src/main/java/com/[your-package]/MainApplication.kt`:
+
+```kotlin
+import com.manitrust.ManiTrustPackage
+
+class MainApplication : Application(), ReactApplication {
+    override val reactHost: ReactHost by lazy {
+        getDefaultReactHost(
+            context = applicationContext,
+            packageList = PackageList(this).packages.apply {
+                add(ManiTrustPackage())
+            }
+        )
+    }
+}
+```
+
+#### 4. Add Permissions
+
+Add to `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.READ_CONTACTS" />
+<uses-permission android:name="android.permission.WRITE_CONTACTS" />
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
+For detailed Android integration, see [ANDROID_INTEGRATION.md](./ANDROID_INTEGRATION.md).
 
 ## Usage
 
